@@ -1,5 +1,5 @@
 /*!
- * core.js —— 在线课程学习管理系统应用内核：状态 / 双引擎 API / 路由 / 布局 / 组件 / 图表
+ * core.js —— 职业院校在线课程学习管理系统 应用内核：状态 / 双引擎 API / 路由 / 布局 / 组件 / 图表
  * 分组下拉导航、统一外观、骨架屏、三端适配、ECharts 真实图表。
  * 采用普通 script（非 module），保证 file:// 双击打开也能完整运行。
  */
@@ -337,7 +337,7 @@ function renderLogin(){
   var m=document.getElementById('loginMask');m.style.display='flex';
   m.innerHTML='<form class="login-card" id="lgForm"><div class="brand">'+
     '<span class="brand-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h7M9 12h5"/></svg></span>'+
-    '<h2>职业院校在线课程学习管理系统</h2></div><p class="sub">Design and Implementation of an Online Course Learning Management System for Vocational Colleges</p>'+
+    '<h2>职业院校在线课程学习管理系统</h2></div><p class="sub">面向职业院校理实一体化教学的课程管理平台</p>'+
     '<div class="fld"><label>登录账号</label><input id="lg-u" value="admin" autocomplete="username" placeholder="请输入账号"></div>'+
     '<div class="fld"><label>密码</label><input id="lg-p" type="password" value="123456" autocomplete="current-password" placeholder="请输入密码"></div>'+
     '<button class="btn pri" type="submit">登 录</button><div class="login-err" id="lg-err"></div>'+
@@ -371,7 +371,7 @@ function barHTML(){
       '<div class="group-menu" data-gi="'+gi+'">'+menu+'</div></div>';
   }).join('');
   return '<div class="app-bar"><div class="brand"><span class="brand-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h7M9 12h5"/></svg></span>'+
-    '<h1>在线课程学习管理系统</h1><span class="en">LMS</span></div>'+
+    '<h1>职业院校在线课程学习管理系统</h1></div>'+
     '<button class="icon-btn menu-toggle" onclick="LMS.toggleMobileNav()" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
     '<nav class="tabs" aria-label="主导航">'+groups+'</nav>'+
     '<div class="bar-right"><div class="bar-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#86909c" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'+

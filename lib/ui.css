@@ -49,7 +49,7 @@ svg.ni-ico,svg.g-ico{stroke-width:1.7} svg.ni-arrow{stroke-width:1.8}
 .login-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#4080ff,#165dff,#0fc6c2)}
 .login-card .brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .login-card .brand h2{font-size:20px;font-weight:600;margin:0;letter-spacing:.4px}
-.login-card .sub{margin:0 0 26px;font-size:12px;color:var(--ui-ink-3);letter-spacing:1.2px;text-transform:uppercase}
+.login-card .sub{margin:0 0 26px;font-size:12px;color:var(--ui-ink-3);letter-spacing:.5px}
 .login-card label{display:block;font-size:13px;color:var(--ui-ink-2);margin-bottom:7px}
 .login-card .fld{margin-bottom:16px}.login-card .fld input{width:100%;height:44px;padding:0 14px;border-radius:8px}
 .login-card .btn{width:100%;height:44px;margin-top:12px;border-radius:8px;font-size:15px}
@@ -64,9 +64,8 @@ svg.ni-ico,svg.g-ico{stroke-width:1.7} svg.ni-arrow{stroke-width:1.8}
 .app-bar{position:sticky;top:0;z-index:30;height:60px;display:flex;align-items:center;gap:18px;padding:0 20px;
   background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--ui-line);
   background-image:radial-gradient(640px 160px at 0% 0%,rgba(22,93,255,.09),transparent 70%)}
-.app-bar .brand{display:flex;align-items:center;gap:10px;min-width:160px}
-.app-bar .brand h1{font-size:18px;font-weight:600;letter-spacing:.4px;margin:0}
-.app-bar .brand .en{font-size:10px;letter-spacing:1.4px;color:var(--ui-ink-3);text-transform:uppercase;margin-left:2px}
+.app-bar .brand{display:flex;align-items:center;gap:10px;min-width:160px;min-height:0;overflow:hidden}
+.app-bar .brand h1{font-size:18px;font-weight:600;letter-spacing:.4px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#4080ff,#165dff);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(22,93,255,.28)}
 .tabs{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow:visible}
 .nav-group{position:relative}
@@ -215,7 +214,7 @@ td.tm,.tm,.num{font-variant-numeric:tabular-nums;color:var(--ui-ink-2);white-spa
   .sum-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  .app-bar{height:54px;padding:0 12px;gap:8px}.app-bar .brand{min-width:0}.app-bar .brand h1{font-size:16px}.app-bar .brand .en{display:none}
+  .app-bar{height:54px;padding:0 12px;gap:8px}.app-bar .brand{min-width:0;flex:0 1 auto}.app-bar .brand h1{font-size:13px}
   .brand-logo{width:28px;height:28px}.tabs{display:none}
   .menu-toggle{display:inline-flex}
   .bar-search{display:none}.bar-right .role-badge{display:none}
