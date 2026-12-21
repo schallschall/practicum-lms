@@ -1,6 +1,6 @@
 /*!
- * core.js —— 实训云应用内核：状态 / 双引擎 API / 路由 / 布局 / 组件 / 图表
- * 设计对齐 Nest 楼宇运维平台：分组下拉导航、统一外观、骨架屏、三端适配、真实图表。
+ * core.js —— 在线课程学习管理系统应用内核：状态 / 双引擎 API / 路由 / 布局 / 组件 / 图表
+ * 分组下拉导航、统一外观、骨架屏、三端适配、ECharts 真实图表。
  * 采用普通 script（非 module），保证 file:// 双击打开也能完整运行。
  */
 (function(root){
@@ -25,7 +25,7 @@ var S=L.state={
 function save(){localStorage.setItem('lms_token',S.token||'');localStorage.setItem('lms_user',JSON.stringify(S.user));localStorage.setItem('lms_menus',JSON.stringify(S.menus));}
 L.save=save;
 
-/* ---------------- 导航（分组下拉，对齐 Nest 的 nav-group / menu-cap / ni-name+ni-sub） ---------------- */
+/* ---------------- 导航（分组下拉：nav-group / menu-cap / ni-name+ni-sub） ---------------- */
 var I={
   dash:'<svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>',
   chart:'<svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-6 4 3 5-8 4 4"/><path d="M3 21h18"/></svg>',
@@ -49,26 +49,26 @@ var I={
 };
 var CAP='<svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 L.NAV=[
- {g:'数据总览',en:'OVERVIEW',cap:'课程、班级、学生三维学情，一屏掌握',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7.5" height="8.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="1.5"/></svg>',items:[
+ {g:'学情统计',en:'ANALYTICS',cap:'按课程、班级、学生三维汇总过程数据',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7.5" height="8.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="1.5"/></svg>',items:[
   ['dashboard','综合数据看板','全校 / 本班 / 本人核心指标与图表',I.dash],
   ['analytics','学情统计分析','课程·班级·学生三维筛选联动',I.chart],
   ['mylearning','我的学情','个人成绩曲线、签到日历与成长轨迹',I.user],
   ['skills','技能点画像','按技能点聚合的掌握度雷达',I.radar]]},
- {g:'教学业务',en:'TEACHING',cap:'课程资源—签到—实操作业—学情闭环',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg>',items:[
-  ['courses','课程资源管理','指导书 / 演示视频 / 案例素材鉴权下载',I.folder],
+ {g:'教学业务',en:'TEACHING',cap:'课程资源发布、课堂签到、实操作业提交与批阅闭环',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg>',items:[
+  ['courses','课程资源管理','上传实训指导书与操作演示视频、在线浏览下载',I.folder],
   ['course','课程详情','单门课程的资源、签到与作业汇总',I.book],
-  ['sign','课堂签到','发起限时签到、名单与缺勤导出',I.clock],
-  ['tasks','实操作业','技能点任务发布、附件要求与截止时间',I.task],
-  ['submits','提交与评分','成果预览、覆盖一次、按技能点批阅',I.upload],
+  ['sign','课堂签到','发起签到并设定时长、查看签到名单与统计',I.clock],
+  ['tasks','实操作业管理','发布实操作业并设定技能点、上传实训成果',I.task],
+  ['submits','提交与批阅','成果预览、覆盖一次、按技能点打分评语',I.upload],
   ['gradebook','成绩册','分数分布、明细与 CSV 导出',I.table]]},
- {g:'教务管理',en:'ADMIN',cap:'L1 教务数据下发线，权限仅教务处',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg>',roles:['ADMIN'],items:[
-  ['users','用户与班级','建班、录入学生、查看账号与授权范围',I.user],
-  ['grants','教师班级授权','下发与撤销任课教师可操作范围',I.key],
-  ['categories','课程分类','统一维护课程分类字典',I.tag],
-  ['configs','系统参数','签到时长、附件上限等参数维护',I.cog],
+ {g:'教务管理',en:'ADMIN',cap:'学生数据下发与授权，由教务处统一维护',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg>',roles:['ADMIN'],items:[
+  ['users','用户与班级管理','师生账号与班级信息维护、学生数据下发',I.user],
+  ['grants','教师班级授权','下发与撤销任课教师可操作班级范围',I.key],
+  ['categories','课程分类管理','统一规范课程目录',I.tag],
+  ['configs','系统参数配置','签到有效时长、附件大小上限等基础参数',I.cog],
   ['audit','操作日志','写操作留痕与越权拦截记录',I.audit]]},
  {g:'系统',en:'SYSTEM',cap:'数据、测试、部署与技术栈说明',ico:'<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',items:[
-  ['tests','系统测试与验收','黑盒用例、兼容性与异常场景',I.test],
+  ['tests','系统测试','黑盒用例、兼容性与异常测试',I.test],
   ['data','模拟数据说明','全量模拟数据口径与导入方式',I.db],
   ['about','部署与关于','在线部署、三端适配与技术栈',I.info]]}
 ];
@@ -337,7 +337,7 @@ function renderLogin(){
   var m=document.getElementById('loginMask');m.style.display='flex';
   m.innerHTML='<form class="login-card" id="lgForm"><div class="brand">'+
     '<span class="brand-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h7M9 12h5"/></svg></span>'+
-    '<h2>实训云 Practicum</h2></div><p class="sub">Learn by doing · 职业院校在线课程学习管理系统</p>'+
+    '<h2>职业院校在线课程学习管理系统</h2></div><p class="sub">Design and Implementation of an Online Course Learning Management System for Vocational Colleges</p>'+
     '<div class="fld"><label>登录账号</label><input id="lg-u" value="admin" autocomplete="username" placeholder="请输入账号"></div>'+
     '<div class="fld"><label>密码</label><input id="lg-p" type="password" value="123456" autocomplete="current-password" placeholder="请输入密码"></div>'+
     '<button class="btn pri" type="submit">登 录</button><div class="login-err" id="lg-err"></div>'+
@@ -359,7 +359,7 @@ async function doLogin(){
 L.doLogin=doLogin;
 function logout(){localStorage.clear();S.token=null;S.user=null;S.menus=[];location.hash='';renderLogin();var t=document.getElementById('mode-tip');if(t)t.textContent=modeTip();}
 L.logout=logout;
-L.roleLabel=r=>({ADMIN:'教务处管理员',TEACHER:'任课教师',STUDENT:'在校学生'}[r]||'访客');
+L.roleLabel=r=>({ADMIN:'教务处管理人员',TEACHER:'任课教师',STUDENT:'在校学生'}[r]||'访客');
 function modeTip(){return ONLINE?'● 已连接在线演示服务 · 全量模拟数据已就绪（写操作持久化）':'● 离线内嵌演示模式 · 单文件可直接打开（刷新重置写操作）';}
 function barHTML(){
   var groups=L.NAV.filter(g=>!g.roles||!S.user||g.roles.indexOf(S.user.role)>=0).map((g,gi)=>{
@@ -371,7 +371,7 @@ function barHTML(){
       '<div class="group-menu" data-gi="'+gi+'">'+menu+'</div></div>';
   }).join('');
   return '<div class="app-bar"><div class="brand"><span class="brand-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h7M9 12h5"/></svg></span>'+
-    '<h1>实训云</h1><span class="en">Practicum</span></div>'+
+    '<h1>在线课程学习管理系统</h1><span class="en">LMS</span></div>'+
     '<button class="icon-btn menu-toggle" onclick="LMS.toggleMobileNav()" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
     '<nav class="tabs" aria-label="主导航">'+groups+'</nav>'+
     '<div class="bar-right"><div class="bar-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#86909c" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'+
@@ -379,7 +379,7 @@ function barHTML(){
     '<button class="icon-btn" onclick="LMS.showNotices()" aria-label="通知"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="dot"></i></button>'+
     '<span class="role-badge'+(S.user.role==='ADMIN'?' admin':'')+'">'+esc(L.roleLabel(S.user.role))+'</span>'+
     '<button class="btn sm" onclick="LMS.logout()">退出</button></div></div>'+
-    '<div class="mobile-nav" id="mobile-nav" onclick="if(event.target===this)LMS.toggleMobileNav()"><div class="sheet"><h3>实训云 · 全部功能</h3>'+
+    '<div class="mobile-nav" id="mobile-nav" onclick="if(event.target===this)LMS.toggleMobileNav()"><div class="sheet"><h3>职业院校在线课程学习管理系统 · 全部功能</h3>'+
       L.NAV.filter(g=>!g.roles||g.roles.indexOf(S.user.role)>=0).map(g=>'<div class="mg-cap">'+esc(g.g)+' / '+g.en+'</div>'+
         g.items.map(it=>'<button class="nav-item'+(S.route===it[0]?' active':'')+'" onclick="LMS.toggleMobileNav();LMS.go(\''+it[0]+'\')">'+it[3]+
         '<span class="ni-txt"><span class="ni-name">'+esc(it[1])+'</span><span class="ni-sub">'+esc(it[2])+'</span></span></button>').join('')).join('')+'</div></div>'+

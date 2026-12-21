@@ -1,7 +1,7 @@
 {
-  "name": "实训云 Practicum · 职业院校在线课程学习管理系统",
-  "short_name": "实训云",
-  "description": "课程资源、课堂签到、实操作业、学情统计一体化",
+  "name": "职业院校在线课程学习管理系统设计与实现",
+  "short_name": "在线课程学习管理系统",
+  "description": "课程资源、课堂签到、实操作业提交与批阅、学情数据统计一体化",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,7 +10,17 @@
   "theme_color": "#165dff",
   "lang": "zh-CN",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

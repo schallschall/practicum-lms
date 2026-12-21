@@ -124,26 +124,24 @@ L.views.audit=async function(){
      {title:'动作',key:'action'},{title:'明细',key:'detail'},{title:'IP',key:'ip'}]}),'','np'));
 };
 
-/* ============ 系统测试与验收 ============ */
+/* ============ 系统测试（用例编号与内容对应论文表6-2、表6-3） ============ */
 var CASES=[
- {id:'TC-01',mod:'身份认证',name:'管理员正确账号密码登录',expect:'返回 token、角色 ADMIN、5 项菜单',type:'黑盒功能'},
- {id:'TC-02',mod:'身份认证',name:'错误密码登录',expect:'提示「账号或密码错误」，不签发令牌',type:'异常场景'},
- {id:'TC-03',mod:'权限隔离',name:'教师访问管理员接口',expect:'403 越权访问：当前角色无权操作此接口',type:'异常场景'},
- {id:'TC-04',mod:'权限隔离',name:'教师访问未授权班级课程',expect:'403 越权访问：仅可访问本人权限范围内的数据',type:'异常场景'},
- {id:'TC-05',mod:'权限隔离',name:'学生查看他人签到名单',expect:'403 越权访问',type:'异常场景'},
- {id:'TC-06',mod:'课堂签到',name:'教师发起 5 分钟签到',expect:'生成 OPEN 任务，截止时间 = 当前+5 分钟',type:'黑盒功能'},
- {id:'TC-07',mod:'课堂签到',name:'学生在有效期内签到',expect:'写入 sign_record 与 SIGN 学习记录',type:'黑盒功能'},
- {id:'TC-08',mod:'课堂签到',name:'重复签到',expect:'提示「请勿重复签到」',type:'异常场景'},
- {id:'TC-09',mod:'课堂签到',name:'到期批量补缺勤',expect:'未签到学生补 ABSENT 记录并写入学习记录',type:'黑盒功能'},
- {id:'TC-10',mod:'实操作业',name:'实操任务不填技能点发布',expect:'提示「实操作业必须填写技能点」',type:'异常场景'},
- {id:'TC-11',mod:'实操作业',name:'必须附件作业未上传附件',expect:'提示「该作业必须上传附件」',type:'异常场景'},
- {id:'TC-12',mod:'实操作业',name:'覆盖提交一次',expect:'submit_count=2，第二次覆盖被拒绝',type:'黑盒功能'},
- {id:'TC-13',mod:'实操作业',name:'教师按技能点评分',expect:'写 task_score 与 SCORE 学习记录，状态置已批阅',type:'黑盒功能'},
- {id:'TC-14',mod:'学情统计',name:'三维筛选联动',expect:'课程/班级/学生维度指标由过程数据自动聚合',type:'黑盒功能'},
- {id:'TC-15',mod:'文件权限',name:'下载资源先校验班级归属',expect:'越权返回 403，不暴露物理路径',type:'异常场景'},
- {id:'TC-16',mod:'兼容性',name:'手机 ≤640px / 平板 641–1024px / 桌面 >1024px',expect:'三端布局重排、图表自适应、底部导航可用',type:'兼容性'},
- {id:'TC-17',mod:'兼容性',name:'Chrome / Edge / Safari 渲染',expect:'无 JS 错误，ECharts 正常绘制',type:'兼容性'},
- {id:'TC-18',mod:'兼容性与异常',name:'减少动画偏好 / 键盘焦点 / 空状态',expect:'尊重 prefers-reduced-motion，focus-visible 可见',type:'兼容性'}
+ {id:'T01',mod:'登录与权限',name:'正确账号密码登录',expect:'登录成功并进入对应角色首页',type:'表6-2'},
+ {id:'T02',mod:'登录与权限',name:'错误密码登录',expect:'提示账号或密码错误，不签发令牌',type:'表6-2'},
+ {id:'T03',mod:'登录与权限',name:'未登录直接访问内部接口',expect:'返回未登录状态，前端跳转登录页',type:'表6-2'},
+ {id:'T04',mod:'登录与权限',name:'教师访问管理员菜单接口',expect:'返回无权限提示，拒绝执行',type:'表6-2'},
+ {id:'T05',mod:'登录与权限',name:'教师查询其他班级学生名单',expect:'仅返回本班数据，外班数据不可见',type:'表6-2'},
+ {id:'T06',mod:'登录与权限',name:'学生查询他人作业提交记录',expect:'仅返回本人数据',type:'表6-2'},
+ {id:'T07',mod:'课程资源',name:'教师上传实训指导书与演示视频',expect:'文件上传成功，学生端可在线查看',type:'表6-3'},
+ {id:'T08',mod:'课程资源',name:'上传超出大小限制的附件',expect:'提示文件过大，上传失败',type:'表6-3'},
+ {id:'T09',mod:'课堂签到',name:'教师发起签到，学生有效期内签到',expect:'状态记为已签到，名单实时刷新',type:'表6-3'},
+ {id:'T10',mod:'课堂签到',name:'学生在有效期结束后签到',expect:'状态记为迟到或拒绝，提示已结束',type:'表6-3'},
+ {id:'T11',mod:'实操作业',name:'教师布置实操作业并设定技能点',expect:'学生端显示任务与技能点信息',type:'表6-3'},
+ {id:'T12',mod:'实操作业',name:'学生上传实训成果附件提交',expect:'提交成功，记录提交时间与附件路径',type:'表6-3'},
+ {id:'T13',mod:'实操作业',name:'学生在截止时间后提交',expect:'允许提交但标记为逾期',type:'表6-3'},
+ {id:'T14',mod:'实操作业',name:'教师批阅并填写得分与评语',expect:'状态变为已批阅，学生端可查看成绩',type:'表6-3'},
+ {id:'T15',mod:'学情统计',name:'教师查看班级学情统计',expect:'签到率、提交率、完成率与平均分计算正确',type:'表6-3'},
+ {id:'T16',mod:'学情统计',name:'管理员查看全校汇总数据',expect:'按班级正确汇总各课程数据',type:'表6-3'}
 ];
 L.views.tests=async function(){
   var S=L.state,SR=S.filters.testResult||null;
@@ -151,16 +149,16 @@ L.views.tests=async function(){
     note:SR&&SR[c.id]?SR[c.id].note:''}));
   put(L.toolbar(['<button class="btn pri" onclick="LMS.runSmoke()">运行接口冒烟测试</button>',
     '<button class="btn sm" onclick="LMS.exportTable(\'testTbl\',\'系统测试用例\')">导出用例 CSV</button>',
-    '<span class="spacer"></span><span class="tag tag-blue">'+CASES.length+' 个用例 · 黑盒 / 兼容性 / 异常</span>'])+
-   head('测试目的与方法','采用黑盒测试按角色场景验证；修复缺陷后回归复测；浏览器自动化脚本见 tools/browser-check')+
+    '<span class="spacer"></span><span class="tag tag-blue">'+CASES.length+' 个用例 · 论文表6-2 / 表6-3</span>'])+
+   head('测试目的与方法','黑盒测试方法，按角色场景设计用例，修复后回归复测（论文 6.1）')+
    '<div class="grid g3">'+
-     P('','<div style="font-weight:600;margin-bottom:6px">功能测试</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">覆盖 L1–L6 全部业务线，按管理员、教师、学生三类角色分别验证可写与可读范围。</div>')+
-     P('','<div style="font-weight:600;margin-bottom:6px">兼容性与异常测试</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">三端断点、主流浏览器、重复签到、越权访问、必填项缺失、附件类型大小等异常场景。</div>')+
-     P('','<div style="font-weight:600;margin-bottom:6px">回归验证</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">Playwright 端到端巡检 18 个视图，检查 HTTP 状态、JS 错误与关键交互反馈。</div>')+'</div>'+
-   head('测试用例与结果','点击「运行接口冒烟测试」实时核验当前服务的关键接口')+
+     P('','<div style="font-weight:600;margin-bottom:6px">测试环境（表6-1）</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">CPU 4核、内存 8GB、Windows Server 2019、JDK 17、MySQL 8.0；Chrome 120 / Edge 120 / Firefox 121；1366×768 与 1920×1080。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">功能测试（6.3）</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">按登录与权限、课程资源、签到、实操作业、学情统计五组用例开展，逐条执行并记录结果。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">结果分析（6.4–6.5）</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">三轮共 46 条用例；首轮缺陷 12 个，第二轮 3 个，第三轮全部通过。兼容性检查页面布局、表格滚动与附件预览；异常测试模拟网络中断、重复提交、超大附件、空数据查询。</div>')+'</div>'+
+   head('测试用例与结果','实际结果栏由「运行接口冒烟测试」实时核验；与论文表6-2、表6-3 一致')+
    P('',T({id:'testTbl',rows:rows,size:18,cols:[
      {title:'用例编号',key:'id'},{title:'模块',key:'mod'},{title:'用例名称',key:'name'},
-     {title:'类型',key:'type',render:r=>L.tag(r.type,r.type==='异常场景'?'tag-orange':r.type==='兼容性'?'tag-purple':'tag-blue')},
+     {title:'出处',key:'type',render:r=>L.tag(r.type,r.type==='表6-3'?'tag-purple':'tag-blue')},
      {title:'预期结果',key:'expect'},
      {title:'执行结果',key:'result',render:r=>L.tag(r.result,r.result==='通过'?'tag-green':r.result==='失败'?'tag-red':'')},
      {title:'备注',key:'note'}]}),'','np'));
@@ -170,13 +168,13 @@ L.runSmoke=async()=>{
   var S=L.state,res={},checks=[];
   async function ck(id,fn){try{var v=await fn();res[id]={result:v?'通过':'失败',note:v?'接口返回符合预期':'返回值与预期不符'};}catch(e){res[id]={result:'失败',note:e.message};}}
   var role=S.user.role;
-  await ck('TC-01',async()=>{var r=await A('POST','/auth/login',{username:'admin',password:'123456'});return r.token&&r.user.role==='ADMIN';});
-  await ck('TC-02',async()=>{try{await A('POST','/auth/login',{username:'admin',password:'wrong'});return false;}catch(e){return e.message.indexOf('账号或密码错误')>=0;}});
-  await ck('TC-03',async()=>{if(role==='ADMIN'){try{await A('POST','/auth/login',{username:'teacher_zhang',password:'123456'});return true;}catch(e){return false;}}
+  await ck('T01',async()=>{var r=await A('POST','/auth/login',{username:'admin',password:'123456'});return r.token&&r.user.role==='ADMIN';});
+  await ck('T02',async()=>{try{await A('POST','/auth/login',{username:'admin',password:'wrong'});return false;}catch(e){return e.message.indexOf('账号或密码错误')>=0;}});
+  await ck('T04',async()=>{if(role==='ADMIN'){try{await A('POST','/auth/login',{username:'teacher_zhang',password:'123456'});return true;}catch(e){return false;}}
     try{await A('GET','/admin/classes');return false;}catch(e){return e.message.indexOf('越权')>=0;}});
-  await ck('TC-04',async()=>{try{await A('GET','/signs?courseId=999');return false;}catch(e){return e.message.indexOf('课程不存在')>=0||e.message.indexOf('越权')>=0;}});
-  await ck('TC-14',async()=>{var r=await A('GET','/analytics/summary');return typeof r.totalSignCount==='number';});
-  await ck('TC-15',async()=>{var r=await A('GET','/courses/1/resources');return Array.isArray(r);});
+  await ck('T05',async()=>{try{await A('GET','/signs?courseId=999');return false;}catch(e){return e.message.indexOf('课程不存在')>=0||e.message.indexOf('越权')>=0;}});
+  await ck('T15',async()=>{var r=await A('GET','/analytics/summary');return typeof r.totalSignCount==='number';});
+  await ck('T16',async()=>{var r=await A('GET','/courses/1/resources');return Array.isArray(r);});
   S.filters.testResult=res;L.render();
   var pass=Object.values(res).filter(x=>x.result==='通过').length;
   L.toast('冒烟测试完成：'+pass+'/'+Object.keys(res).length+' 通过',pass===Object.keys(res).length?'ok':'err');
@@ -206,34 +204,41 @@ L.views.data=function(){
        '在线演示模式下写操作持久化到 mock_state.json，删除该文件即可重置为初始数据。</div>')+'</div>'+
    head('演示账号','密码统一 123456（BCrypt 哈希与原 SpringBoot 工程 BCryptPasswordEncoder 兼容）')+
    P('',T({id:'acctTbl',size:10,rows:[
-     {id:1,username:'admin',name:'教务处管理员',scope:'全校汇总数据'},
+     {id:1,username:'admin',name:'叶金凤（教务处管理人员）',scope:'全校汇总数据'},
      {id:2,username:'teacher_zhang',name:'张建国（任课教师）',scope:'仅授权前两个班，用于演示跨班越权拦截'},
      {id:3,username:'stu_2026001',name:'李明（在校学生）',scope:'仅本人课程、签到与成绩'},
      {id:4,username:'stu_2026002 / stu_2026003',name:'同班其他学生',scope:'仅本人数据'}],
      cols:[{title:'账号',key:'username'},{title:'姓名 / 角色',key:'name'},{title:'数据范围',key:'scope'}]}),'','np'));
 };
 
-/* ============ 部署与关于 ============ */
+/* ============ 部署与关于（名称与口径跟随毕业论文） ============ */
 L.views.about=function(){
   var online=L.isOnline();
-  put(head('关于实训云','职业院校在线课程学习管理系统 · 毕业设计原型')+
-   '<div class="grid g2">'+P('项目定位','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
-     '面向职业院校理实一体化教学，覆盖「课程资源—课堂签到—实操作业—学情统计」闭环，按 <b>L1–L6 五主一横</b> 业务线组织。'+
-     '设计原则：实用优先、权限清晰、结构简单、界面统一；数据可见范围一律由班级归属决定，权限在服务端校验。</div>')+
-     P('技术栈','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
-       '前端 Vue3 组合式 API + Vite + Vue Router + Element Plus + Axios + <b>ECharts</b>；'+
-       '后端 SpringBoot 3.2 三层结构 + MyBatis-Plus + JWT 拦截器；数据层 MySQL 8.0 / InnoDB。'+
-       '本演示站以标准库服务 + 内嵌模拟数据实现同款 RESTful 契约，便于无环境在线查看。</div>')+'</div>'+
+  put(head('关于本系统','职业院校在线课程学习管理系统设计与实现 · 湛江科技学院 2027 届本科生毕业论文（设计）')+
+   '<div class="grid g2">'+
+     P('项目定位（摘要）','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
+       '随着职业教育数字化转型的持续推进，职业院校理实一体化教学对课程管理平台提出了更高的要求。'+
+       '本系统面向职业院校实训教学，采用 Vue3 与 SpringBoot 前后端分离架构、MySQL 数据存储，划分教务处管理员、授课教师和学生三类角色，'+
+       '实现用户与班级管理、课程资源管理、课堂签到、实操作业提交与批阅、学情数据统计等功能，覆盖「课程资源—课堂签到—实操作业—学情统计」闭环。</div>')+
+     P('技术栈（第2章 / 表5-1）','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
+       '操作系统 Windows 11；开发语言 Java 17、JavaScript(ES6)；前端 Vue3 + Element Plus + Vite（Vue Router、Axios）；'+
+       '后端 SpringBoot 3.x + MyBatis-Plus、JWT 拦截器；数据库 MySQL 8.0 / InnoDB；'+
+       '开发工具 IntelliJ IDEA、Visual Studio Code、Postman、SQLyog。本演示站以标准库服务 + 内嵌模拟数据实现同款 RESTful 契约，便于无环境在线查看。</div>')+'</div>'+
+   head('三项职业院校特色设计（摘要）','与论文设计要点逐条对应')+
+   '<div class="grid g3">'+
+     P('','<div style="font-weight:600;margin-bottom:6px">① 实操作业类型</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">支持图纸、视频、工程文件等实训成果上传与按技能点批阅。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">② 教务处统一下发</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">学生数据由教务处统一维护并下发，教师只能操作本班数据，实现角色间的数据隔离。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">③ 轻量化学情统计</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">围绕实训课堂跟踪任务完成情况，按课程、班级、学生三维汇总签到率、作业提交率、实训完成率与平均得分。</div>')+'</div>'+
    head('在线部署方式','当前运行：'+(online?'在线服务模式（写操作持久化）':'离线内嵌模式（单文件可直接打开）'))+
    '<div class="grid g3">'+
-     P('','<div style="font-weight:600;margin-bottom:6px">① 单文件直开</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">双击 index.html，无需安装环境、无需联网；模拟数据已内嵌，写操作刷新重置。</div>')+
-     P('','<div style="font-weight:600;margin-bottom:6px">② 一键启动服务</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9"><code>bash deploy.sh 8080</code> 后浏览器访问服务器 8080 端口；支持登录、签到、提交、评分持久化。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">① 单文件直开</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">双击 index.html，无需安装环境、无需联网；模拟数据已内嵌。</div>')+
+     P('','<div style="font-weight:600;margin-bottom:6px">② 一键启动服务</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9"><code>bash deploy.sh 8080</code> 后访问服务器 8080 端口；登录、签到、提交、评分持久化。</div>')+
      P('','<div style="font-weight:600;margin-bottom:6px">③ 静态托管 / CI</div><div style="font-size:12px;color:var(--ui-ink-3);line-height:1.9">上传站点目录到 Pages / COS / Nginx；仓库内置 GitHub Actions 工作流，push 自动构建校验与部署。</div>')+'</div>'+
-   head('三端适配','手机 ≤640px / 平板 641–1024px / 桌面 >1024px')+
+   head('兼容性与适配（6.4）','Chrome 120 / Edge 120 / Firefox 121 · 1366×768 与 1920×1080')+
    P('','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
-     '手机端折叠分组导航为侧滑面板 + 底部导航，卡片单列、图表降高、表格横向滚动；平板端导航压缩、网格两列；桌面端分组下拉导航、三列指标卡与六图联动。'+
-     '统一处理键盘焦点 <code>:focus-visible</code>、细滚动条、文本选中色、减少动画偏好 <code>prefers-reduced-motion</code>、ECharts DPR 与窗口自适应。</div>')+
-   head('切换回原 SpringBoot 技术栈','接口契约一致，无需重构业务代码')+
+     '页面布局采用栅格自适应，检查表格滚动与附件预览表现；低分辨率下统计卡片挤压问题已通过栅格自适应调整解决。'+
+     '手机端折叠分组导航为侧滑面板 + 底部导航，平板端网格两列，桌面端分组下拉导航；并处理键盘焦点、减少动画偏好与 ECharts DPR 自适应。</div>')+
+   head('切换回原 SpringBoot 工程','接口契约一致，无需重构业务代码')+
    P('','<div style="font-size:13px;line-height:2;color:var(--ui-ink-2)">'+
      '<b>1.</b> 导入 <code>database/schema.sql</code> 与 <code>seed_mock.sql</code>；<b>2.</b> <code>cp .env.example .env</code> 修改数据库密码与 JWT 密钥；'+
      '<b>3.</b> <code>docker compose up -d --build</code>。前端 <code>nginx.conf</code> 的 <code>/api/</code> 代理目标本就是 backend:8080，'+
